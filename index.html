@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>I Love You – 189 Languages Heart</title>
+<meta name="claude:search" content="A romantic web page that draws a giant heart made of exactly 22,000 words, each phrase being I love you in one of 189 world languages. Includes zoom controls, a language list and a live word counter. Similar to a word-cloud heart.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff5f7;--fg:#4a0f22;--card:#ffffff;--accent:#e11d48;--muted:#9b5a6e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14060b;--fg:#ffe4ec;--card:#220c14;--accent:#fb7185;--muted:#c78a9c}}
+:root[data-theme="dark"]{--bg:#14060b;--fg:#ffe4ec;--card:#220c14;--accent:#fb7185;--muted:#c78a9c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+header{padding:20px 12px 6px}
+h1{margin:0;font-size:clamp(1.4rem,4vw,2.4rem);color:var(--accent)}
+p{margin:6px 0;color:var(--muted)}
+.bar{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:10px}
+button{background:var(--accent);color:#fff;border:0;border-radius:999px;padding:8px 16px;font-size:1rem;cursor:pointer}
+#now{font-size:1.3rem;min-height:2em;color:var(--accent)}
+#wrap{margin:0 auto;max-width:1000px;height:min(78vh,900px);overflow:auto;background:var(--card);border-radius:16px;border:1px solid var(--accent)}
+canvas{display:block}
+details{max-width:1000px;margin:16px auto;padding:0 12px;text-align:left}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+#list{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--card);border:1px solid var(--muted);border-radius:8px;padding:4px 8px;font-size:.85rem}
+.chip b{color:var(--accent)}
+footer{padding:20px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<h1>❤ I Love You – <span id="nl">189</span> Languages ❤</h1>
+<p>Total words in heart: <b id="wc">0</b> / 22,000</p>
+<div id="now"></div>
+<div class="bar"><button id="zi">＋ Zoom in</button><button id="zo">－ Zoom out</button><button id="fit">Fit</button><button id="re">Redraw ↻</button></div>
+</header>
+<div id="wrap"><canvas id="c"></canvas></div>
+<details><summary>Saari languages dekhein</summary><div id="list"></div></details>
+<footer>Made with ❤</footer>
+<script>
+const RAW=`English|I love you
+Hindi|मैं तुमसे प्यार करता हूँ
+Urdu|مجھے تم سے محبت ہے
+Bengali|আমি তোমাকে ভালোবাসি
+Punjabi|ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ
+Gujarati|હું તને પ્રેમ કરું છું
+Marathi|मी तुझ्यावर प्रेम करतो
+Tamil|நான் உன்னை காதலிக்கிறேன்
+Telugu|నేను నిన్ను ప్రేమిస్తున్నాను
+Kannada|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ
+Malayalam|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു
+Odia|ମୁଁ ତୁମକୁ ଭଲ ପାଏ
+Assamese|মই তোমাক ভাল পাওঁ
+Nepali|म तिमीलाई माया गर्छु
+Sinhala|මම ඔබට ආදරෙයි
+Sanskrit|अहं त्वां प्रेम करोमि
+Kashmiri|بہ چھس توہہ پیار کران
+Sindhi|مان توهان سان پيار ڪريان ٿو
+Konkani|हांव तुका मोग करता
+Maithili|हम अहाँ सँ प्रेम करैत छी
+Mandarin|我爱你
+Cantonese|我愛你
+Japanese|愛してる
+Korean|사랑해
+Vietnamese|Anh yêu em
+Thai|ฉันรักเธอ
+Lao|ຂ້ອຍຮັກເຈົ້າ
+Khmer|ខ្ញុំស្រលាញ់អ្នក
+Burmese|ကျွန်တော် မင်းကို ချစ်တယ်
+Indonesian|Aku cinta kamu
+Malay|Saya cintakan awak
+Filipino|Mahal kita
+Javanese|Aku tresna kowe
+Sundanese|Abdi mikanyaah anjeun
+Mongolian|Би чамд хайртай
+Tibetan|ངས་ཁྱོད་ལ་བརྩེ་དགའ་ཡོད
+Uyghur|مەن سېنى سۆيىمەن
+Kazakh|Мен сені жақсы көремін
+Uzbek|Men seni sevaman
+Kyrgyz|Мен сени сүйөм
+Turkmen|Men seni söýýärin
+Tajik|Ман туро дӯст медорам
+Persian|دوستت دارم
+Pashto|زه تا سره مینه کوم
+Kurdish|Ez te hez dikim
+Arabic|أحبك
+Hebrew|אני אוהב אותך
+Turkish|Seni seviyorum
+Azerbaijani|Mən səni sevirəm
+Armenian|Ես քեզ սիրում եմ
+Georgian|მიყვარხარ
+Russian|Я тебя люблю
+Ukrainian|Я тебе кохаю
+Belarusian|Я цябе кахаю
+Polish|Kocham cię
+Czech|Miluji tě
+Slovak|Ľúbim ťa
+Slovenian|Ljubim te
+Croatian|Volim te
+Serbian|Волим те
+Bosnian|Volim te
+Macedonian|Те сакам
+Bulgarian|Обичам те
+Romanian|Te iubesc
+Hungarian|Szeretlek
+Greek|Σ’αγαπώ
+Albanian|Të dua
+Italian|Ti amo
+Spanish|Te quiero
+Portuguese|Eu te amo
+French|Je t’aime
+Catalan|T’estimo
+Galician|Quérote
+Basque|Maite zaitut
+Occitan|T’aimi
+Corsican|Ti tengu caru
+Sardinian|Deo ti amo
+Latin|Te amo
+German|Ich liebe dich
+Dutch|Ik hou van je
+Afrikaans|Ek is lief vir jou
+Luxembourgish|Ech hunn dech gär
+Frisian|Ik hâld fan dy
+Swedish|Jag älskar dig
+Norwegian|Jeg elsker deg
+Danish|Jeg elsker dig
+Icelandic|Ég elska þig
+Faroese|Eg elski teg
+Finnish|Minä rakastan sinua
+Estonian|Ma armastan sind
+Latvian|Es tevi mīlu
+Lithuanian|Aš tave myliu
+Irish|Tá grá agam duit
+Scots Gaelic|Tha gaol agam ort
+Welsh|Rwy’n dy garu di
+Breton|Da garout a ran
+Cornish|My a’th kar
+Manx|Ta graih aym ort
+Maltese|Inħobbok
+Esperanto|Mi amas vin
+Swahili|Nakupenda
+Zulu|Ngiyakuthanda
+Xhosa|Ndiyakuthanda
+Sotho|Ke a o rata
+Tswana|Ke a go rata
+Shona|Ndinokuda
+Chichewa|Ndimakukonda
+Yoruba|Mo nifẹ rẹ
+Igbo|Ahụrụ m gị n’anya
+Hausa|Ina son ka
+Amharic|እወድሃለሁ
+Tigrinya|ፈትየካ ኣለኹ
+Somali|Waan ku jeclahay
+Oromo|Sin jaaladha
+Kinyarwanda|Ndagukunda
+Luganda|Nkwagala
+Malagasy|Tiako ianao
+Wolof|Dama la bëgg
+Fula|Mi yidi ma
+Twi|Me dɔ wo
+Ewe|Melɔ̃ wò
+Lingala|Nalingi yo
+Kikuyu|Nĩngwendete
+Tsonga|Ndza ku rhandza
+Venda|Ndi a ni funa
+Swazi|Ngiyakutsandza
+Tamazight|Tirigh-k
+Bambara|Ne b’i fɛ
+Seychellois Creole|Mon kontan ou
+Haitian Creole|Mwen renmen ou
+Papiamento|Mi stima bo
+Jamaican Patois|Mi love yuh
+Tok Pisin|Mi laikim yu
+Hawaiian|Aloha au iā ʻoe
+Maori|Aroha ahau ki a koe
+Samoan|Ou te alofa ia te oe
+Tongan|ʻOku ou ʻofa ʻiate koe
+Fijian|Au domoni iko
+Tahitian|Ua here au ia oe
+Chamorro|Hu guaiya hao
+Marshallese|Yokwe yuk
+Quechua|Munakuyki
+Guarani|Rohayhu
+Nahuatl|Nimitztlazohtla
+Maya|Tin yaakunaj
+Navajo|Ayóó’áníínísh’ní
+Cree|Kisâkihitin
+Ojibwe|Gigizaagi’in
+Greenlandic|Asavakkit
+Bhojpuri|हम तोहसे प्यार करीला
+Rajasthani|म्हे थानै प्यार करूं
+Haryanvi|मैं तनै प्यार करूँ सूं
+Dogri|मैं तुगी प्यार करना
+Chhattisgarhi|मय तोला मया करथंव
+Magahi|हम तोरा से प्यार करऽ ही
+Awadhi|हम तोहसे प्रेम करित हन
+Hmong|Kuv hlub koj
+Tatar|Мин сине яратам
+Bashkir|Мин һине яратам
+Yiddish|איך האב דיך ליב
+Ladino|Te amo
+Romani|Kamav tut
+Dhivehi|އަހަރެން ކަލޭ ލޯބިވޭ
+Tetum|Hau higu domin
+Cebuano|Gihigugma tika
+Ilocano|Ay-ayaten ka
+Hiligaynon|Palangga ta ka
+Mizo|Ka ngai che
+Interlingua|Io te ama
+Sicilian|Ti vogghiu beni
+Neapolitan|Te voglio bene
+Venetian|Te voio ben
+Friulian|Ti vuei ben
+Swiss German|Ich ha di gärn
+Asturian|Quiérote
+Kapampangan|Kaluguran daka
+Hokkien|Gua ai li
+Shanghainese|Ngu ai nong
+Ossetian|Æз дæ уарзын
+Scots|A luve ye
+Aragonese|Te quiero
+Bavarian|I mog di
+Teochew|Ua ai li
+Hakka|Ngai oi ngi
+Sranan Tongo|Mi lobi yu
+Nigerian Pidgin|I dey love you
+Kirundi|Ndagukunda
+Crimean Tatar|Seni sevem
+Ancient Greek|Φιλῶ σε`;
+const L=RAW.split("\n").map(s=>{const i=s.indexOf("|");return{n:s.slice(0,i),p:s.slice(i+1)}});
+const TARGET=22000, W=3200, H=2900;
+const wc=p=>p.trim().split(/\s+/).length;
+const cv=document.getElementById("c"), ctx=cv.getContext("2d");
+const $=id=>document.getElementById(id);
+$("nl").textContent=L.length;
+$("list").innerHTML=L.map(x=>`<span class="chip"><b>${x.n}</b>: ${x.p}</span>`).join("");
+cv.width=W; cv.height=H;
+let zoom=1, job=0;
+function fit(){const w=$("wrap").clientWidth; zoom=Math.min(1,w/W); apply()}
+function apply(){cv.style.width=W*zoom+"px"; cv.style.height=H*zoom+"px"}
+$("zi").onclick=()=>{zoom=Math.min(2,zoom*1.4);apply()};
+$("zo").onclick=()=>{zoom=Math.max(.1,zoom/1.4);apply()};
+$("fit").onclick=fit;
+$("re").onclick=draw;
+function inHeart(x,y){const a=x*x+y*y-1;return a*a*a-x*x*y*y*y<=0}
+function draw(){
+  const id=++job; ctx.clearRect(0,0,W,H);
+  const s=W/2.5, cx=W/2, cy=H*0.56;
+  let words=0, shown=0; const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+  function step(){
+    if(id!==job) return;
+    for(let k=0;k<150&&words<TARGET;k++){
+      const rem=TARGET-words; let it=L[Math.floor(Math.random()*L.length)], t=0;
+      while(wc(it.p)>rem && t++<500) it=L[Math.floor(Math.random()*L.length)];
+      if(wc(it.p)>rem) it={n:"",p:"I"}; // safety
+      let x,y,tries=0;
+      do{x=(Math.random()*2.4-1.2);y=(Math.random()*2.4-1.1);tries++}while(!inHeart(x,y)&&tries<200);
+      const px=cx+x*s, py=cy-y*s;
+      ctx.save(); ctx.translate(px,py); ctx.rotate((Math.random()-.5)*0.9);
+      const h=335+Math.random()*30, l=(dark?55:38)+Math.random()*25;
+      ctx.fillStyle=`hsl(${h%360},85%,${l}%)`;
+      ctx.font=`${10+Math.random()*9}px "Noto Sans","Segoe UI",system-ui,sans-serif`;
+      ctx.textAlign="center"; ctx.fillText(it.p,0,0); ctx.restore();
+      words+=wc(it.p); shown=it.n+": "+it.p;
+    }
+    $("wc").textContent=words.toLocaleString(); $("now").textContent=shown;
+    if(words<TARGET) requestAnimationFrame(step); else $("now").textContent="❤ "+L.length+" languages • "+words.toLocaleString()+" words ❤";
+  }
+  step();
+}
+addEventListener("resize",fit);
+fit(); draw();
+</script>
+</body>
+</html>
